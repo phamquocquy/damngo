@@ -1,0 +1,390 @@
+﻿<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lễ ăn hỏi · Quốc Quy &amp; Phan Huệ</title>
+<style>
+@font-face{font-family:Ceremony;src:url(assets/fonts/ceremony-regular.ttf)}
+@font-face{font-family:Ceremony;font-style:italic;src:url(assets/fonts/ceremony-italic.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#270e17;color:#fff7ea;font-family:Ceremony,serif}
+main,#film,.shot,.shade,#lights{position:absolute;inset:0;overflow:hidden}
+.shot{background:center/cover}
+.shot:before{content:"";position:absolute;inset:-12%;background:inherit;filter:blur(35px)}
+.pictures{position:absolute;inset:4% 2% 9% 50%;display:flex;align-items:center;justify-content:center;gap:1.2%}
+.pictures img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 12px 36px #23081555;outline:1px solid #fff5dc88}
+.collage .pictures{left:45%}
+.collage img{width:32%;max-height:80%}
+.collage img:nth-child(2){margin-bottom:10%}
+.shade{background:linear-gradient(90deg,#310d1beb 0%,#421420bd 34%,transparent 54%),linear-gradient(0deg,#24081385,transparent 30%)}
+#lights i{position:absolute;border-radius:50%;background:#ffe3ae;box-shadow:0 0 9px 2px #ffc47a88}
+#lights b{position:absolute;top:-6vh;width:clamp(9px,1.3vw,26px);aspect-ratio:1.5;border-radius:85% 12% 75% 18%;background:linear-gradient(140deg,#fff3dc,#ffa8ac 53%,#ba486f);box-shadow:inset 1px 1px 3px #fff6}
+#flare{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+header:after{transform:scaleX(var(--draw,1))}
+h1 span{background:linear-gradient(110deg,currentColor 38%,#ffcf7b 47%,#fff 50%,#ffcf7b 53%,currentColor 62%) var(--shine,100%) center/300% 100%;background-clip:text;-webkit-text-fill-color:transparent}
+@media(forced-colors:active){h1 span{-webkit-text-fill-color:currentColor}}
+article{position:absolute;top:49%;left:1%;width:49%;text-align:center;transform:translateY(-50%);text-shadow:0 2px 14px #23000b75}
+header{font:500 clamp(11px,1.1vw,26px) Arial;letter-spacing:.32em;text-transform:uppercase;color:#ffe1b1}
+header:after{content:"";display:block;width:25%;height:1px;margin:3.6vh auto;background:linear-gradient(90deg,transparent,#ffdda8,transparent)}
+h1{font:italic min(6vw,10vh)/1.11 Ceremony;margin:0}
+em{display:block;color:#ffdcaa;font-size:.62em}
+p{font-size:min(1.95vw,3.8vh);line-height:1.35;margin:3.4vh auto 0;width:92%;text-wrap:balance}
+small{display:block;font-size:.8em;margin-top:.45em}
+article.story p{min-height:5.4em}
+article.story small{color:#ffe1b1;letter-spacing:.08em}
+span{display:inline-block}
+nav{position:absolute;bottom:0;width:100%;display:flex;align-items:center;padding:32px 3% 16px;gap:10px;background:linear-gradient(transparent,#1c071399);transition:opacity .5s;font:14px Arial}
+nav.hide:not(:has(:focus-visible)){opacity:0;pointer-events:none}
+button{background:none;border:none;color:inherit;cursor:pointer;min-width:40px;height:42px;font-size:20px}
+#sound{font-size:14px;white-space:nowrap}
+input{flex:1;min-width:0;accent-color:#ffdbb2;height:4px;cursor:pointer}
+header:empty{display:none}
+@media(aspect-ratio > 1/1){
+.shot.reverse .pictures{left:2%;right:50%}
+main.reverse article{left:50%}
+main.reverse .shade{transform:scaleX(-1)}
+}
+@media(max-aspect-ratio:1/1){
+.shot.reverse .pictures{inset:42% 4% 10%}
+main.reverse article{top:21%}
+main.reverse .shade{background:linear-gradient(#270c17,#320d1be8 22%,transparent 42%)}
+.pictures,.collage .pictures{inset:3% 4% 49%}
+.collage .pictures{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));justify-items:center}
+.collage img{width:auto;max-height:100%}
+.collage img:nth-child(2){margin:0}
+.collage img:last-child{grid-column:1/3}
+.shade{background:linear-gradient(transparent 50%,#300d1b66 54%,#320d1be8 78%,#270c17)}
+article{top:72%;left:2%;width:96%}
+header:after{margin:1.4vh auto}
+h1{font-size:min(12vw,6.6vh)}
+p{font-size:min(5vw,2.65vh);margin-top:1.6vh}
+nav{gap:3px;padding-bottom:8px}
+}
+</style>
+<main>
+<audio src="assets/Mối Duyên Vàng.mp3" loop preload="auto"></audio>
+<div id="film"></div><div class="shade"></div><div id="flare"></div><div id="lights"></div>
+<article><header></header><h1></h1><p></p></article>
+<nav>
+<button id="play" aria-label="Tạm dừng">Ⅱ</button>
+<time>0:00</time>
+<input type="range" min="0" step=".05" value="0" aria-label="Tua video">
+<time></time>
+<button id="sound">♫ Bật nhạc</button>
+<button id="full" aria-label="Toàn màn hình">⛶</button>
+</nav>
+</main>
+<script>
+const chapters = [
+  {
+    title:"Lời chào",
+    photos:["9663","9634","9749"],
+    lines:[
+      "Cảm ơn mọi người đã có mặt trong ngày đặc biệt của chúng mình.",
+      "Hôm nay, hãy cùng chúng mình nhìn lại một hành trình yêu thương.",
+      "Hành trình của hai người, từ gặp gỡ, yêu thương đến chung một mái nhà."
+    ]
+  },
+  {
+    title:"Câu chuyện",
+    photos:["2aOboRN4X08oCSvCnL3NOIF5H9QNSyMsPvV00Daq","2aOboRN4YFGZK2JaSm1L1AkLkbb4ozsTXc8Memfo","9718","9555"],
+    lines:[
+      "Giữa thế giới rộng lớn, chúng mình thật may mắn khi tìm thấy nhau.",
+      "Từ những lời hỏi thăm, những cuộc hẹn đầu tiên, đến những tháng ngày cùng nhau trưởng thành.",
+      "Không phải một câu chuyện tình yêu hoàn hảo, nhưng là câu chuyện mà cả hai luôn muốn viết tiếp.",
+      "Và sau tất cả, chúng mình vẫn chọn nhau."
+    ]
+  },
+  {
+    title:"Một nhà",
+    photos:["9585","9570","9729"],
+    lines:[
+      "Tình yêu đẹp không chỉ là cùng nhau đi đến những nơi xa.",
+      "Mà còn là cùng nhau trở về một nơi gọi là nhà.",
+      "Nơi có những bữa cơm bình dị, những tiếng cười và cả những sẻ chia.",
+      "Từ hai người, chúng mình trở thành một gia đình."
+    ]
+  },
+  {
+    title:"Lời hứa",
+    photos:["chan-dung-chu-re","chan-dung-co-dau","xam-voan","xam-ghe","xam-nam-tay"],
+    lines:[
+      "Chúng mình không hứa rằng những ngày phía trước sẽ luôn dễ dàng.",
+      "Chỉ hứa sẽ luôn nắm tay nhau, dù cuộc sống có đổi thay.",
+      "Cùng nhau cố gắng, cùng nhau trưởng thành, cùng nhau vun đắp hạnh phúc.",
+      "Mong rằng đến khi tóc bạc, người bên cạnh vẫn là người của ngày hôm nay."
+    ]
+  },
+  {
+    title:"Kỷ niệm",
+    photos:[["2aOboRN4bIAhzktsCkchPBi0eFK2M4QIBVMqHGIi","2aOboRN4afyAntRZWmuVphJckV5DLcermfGK3we0","2aOboRN4bMa6OvxLXczpPqeaku1PZOBjRigtD9VI"],
+      "2aOboRN4VyWITqI95rPtzzpG3KX3OeTNtSgmY57A","2aOboRN4VRkdeZOgAkHwGXS8JLTBDFrjbUl7lGds","2aOboRN4VbQQuxbls1sHjDiTdJgc3S5jjzcNNM3s",
+      "2aOboRN4iw2RTGQoXf5zb0RqFjdq3ZI67vOOmXBI","2aOboRN4j1mrH1uQxuxLotdKTjlxYDn1M0IAOxIO","2aOboRN4iyFFyJmgiiu88LztZ9OuFxy9sWFlmfBY",
+      "2aOboRN4V2dBJceqjEuosoSbbegsqDFUB0xcIepM","2aOboRN4UgwXRF9BS0Ns9K5JIlo54VT2jCKlKqzQ","2aOboRN4WMJkfZ5gXO1l7FFtiVvCJTek2mRfyfw0"],
+    lines:[
+      "Thanh xuân đẹp hơn vì có nhau.",
+      "Những chuyến đi, những buổi hẹn hò, những khoảnh khắc tưởng chừng rất đỗi bình thường.",
+      "Tất cả đã trở thành những mảnh ghép quý giá trong câu chuyện của chúng mình.",
+      "Và thật hạnh phúc khi phía trước vẫn còn rất nhiều kỷ niệm đang chờ được viết tiếp."
+    ],
+    locations:["Cát Bà · Hải Phòng","Hà Giang","Hà Giang","Hà Giang"]
+  },
+  {
+    title:"Lời tri ân",
+    photos:["co-dau","trang-vui","trang-diu-dang","hong-dung","hong-ghe","hong-vui"],
+    lines:[
+      "Cảm ơn cha mẹ đã dành cả thanh xuân để yêu thương, nuôi dưỡng và chở che cho chúng con.",
+      "Cảm ơn hai gia đình đã vun đắp và chúc phúc cho tình yêu này.",
+      "Cảm ơn anh chị em, bạn bè và những người thân yêu đã luôn đồng hành cùng chúng mình.",
+      "Sự hiện diện của mọi người hôm nay là món quà vô cùng quý giá.",
+      "Kính chúc mọi người luôn mạnh khỏe, bình an và hạnh phúc."
+    ]
+  }
+]
+const frames = [{names:["9684"],start:0,length:7}]
+const cues = [[0,"Lễ ăn hỏi","Quốc Quy<em>&</em>Phan Huệ","02 · 01 · 2027<small>Âm lịch 25/11/2026</small>"]]
+let duration = 7
+for(const {title,photos,lines,locations} of chapters){
+  // Keep each location change aligned with its first photo.
+  const seconds = locations ? 12 : 8
+  lines.forEach((line,i)=>{
+    const place = locations ? "<small>"+locations[i]+"</small>" : ""
+    cues.push([duration+i*seconds,title,title,line+place])
+  })
+  const length = seconds*lines.length/photos.length
+  photos.forEach((photo,i)=>{
+    const offset = locations ? (i===0 ? 0 : seconds+(i-1)*4) : i*length
+    frames.push({reverse:chapters.findIndex(c=>c.title===title)%2===0,names:[].concat(photo),start:duration+offset,length:locations ? (i===0 ? seconds : 4) : length})
+  })
+  duration += seconds*lines.length
+}
+const $ = s => document.querySelector(s)
+const audio = $("audio"), bar = $("input"), nav = $("nav")
+
+const clamp = x => Math.max(0,Math.min(1,x))
+const stamp = t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")
+bar.max = duration
+$("time:last-of-type").textContent = stamp(duration)
+const shots = frames.map(({names,reverse})=>{
+  const layer = document.createElement("div")
+  layer.className = names.length>1 ? "shot collage" : "shot"
+  layer.classList.toggle("reverse",!!reverse)
+  const group=document.createElement("div")
+  group.className="pictures"
+  for(const name of names){
+    const photo=new Image()
+    photo.alt=""
+    photo.src="assets/"+name+".jpg"
+    group.append(photo)
+  }
+  layer.style.backgroundImage="url("+group.firstChild.src+")"
+  layer.append(group)
+  return layer
+})
+const sparks = Array.from({length:48},(_,i)=>{
+  const dot = document.createElement("i")
+  const size = i%5+1
+  dot.style.cssText = "left:"+((i*37)%101)+"%;width:"+size+"px;height:"+size+"px"
+  $("#lights").append(dot)
+  return dot
+})
+const petals=Array.from({length:16},(_,i)=>{
+  const petal=document.createElement("b")
+  petal.style.left=(i*31%101)+"%"
+  $("#lights").append(petal)
+  return petal
+})
+const reduced=matchMedia("(prefers-reduced-motion: reduce)")
+const smooth=x=>x*x*(3-2*x)
+const transitions=["glow","lift","focus","veil","curtain","sunset","focus","glow","iris","unfold",
+  "curtain","sunset","lift","veil","glow","iris","focus","sunset","unfold","glow"]
+function transition(layer,index,age){
+  const effect=reduced.matches || firstPass ? "dissolve" : layer.classList.contains("collage") ? "cascade" : transitions[index%transitions.length]
+  const f=firstPass ? 1 : smooth(clamp(age/1.8))
+  const flare=$("#flare")
+  flare.style.opacity=0
+  layer.style.maskImage="none"
+  layer.style.opacity=f
+  const group=layer.firstChild
+  group.style.translate="none"
+  group.style.scale="none"
+  group.style.filter="none"
+  if(group.childElementCount>1){
+    Array.from(group.children).forEach((img,j)=>{
+      const enter=reduced.matches ? 1 : smooth(clamp((age-j*.42)/1.35))
+      img.style.opacity=enter
+      img.style.transform="translateY("+(1-enter)*16+"%) rotate("+(j-1)*(1-enter)*9+"deg)"
+    })
+  }
+  if(f===1 || effect==="dissolve" || effect==="cascade") return
+  if(effect==="lift"){group.style.translate="0 "+(1-f)*12+"%";return}
+  if(effect==="focus"){group.style.filter="blur("+(1-f)*12+"px)";return}
+  if(effect==="unfold"){group.style.scale=(.6+.4*f)+" "+(.9+.1*f);return}
+  if(effect==="glow" || effect==="sunset"){
+    const x=effect==="glow" ? 100-80*f : 10+90*f
+    flare.style.background=effect==="glow"
+      ? "radial-gradient(ellipse at "+x+"% 0%,#fff3c5,#ffba6455 35%,transparent 72%)"
+      : "radial-gradient(ellipse at "+x+"% 100%,#ff9d79,#ff537844 40%,transparent 75%)"
+    flare.style.opacity=.65*Math.sin(Math.PI*f)
+    return
+  }
+  layer.style.opacity=1
+  const edge=135*f
+  if(effect==="veil") layer.style.maskImage="linear-gradient(255deg,black "+(edge-35)+"%,transparent "+edge+"%)"
+  if(effect==="iris") layer.style.maskImage="radial-gradient(ellipse farthest-corner at 68% 35%,black "+(edge-35)+"%,transparent "+edge+"%)"
+  if(effect==="curtain") layer.style.maskImage="linear-gradient(90deg,transparent "+(50-edge/2)+"%,black "+(67-edge/2)+"%,black "+(33+edge/2)+"%,transparent "+(50+edge/2)+"%)"
+}
+function lettering(n,elapsed,remaining,same){
+  const title=$("h1")
+  const headingTime=cues[n-1]?.[1]===cue[1] ? 10 : elapsed
+  title.style.setProperty("--shine",100-100*clamp((headingTime-2.3)/2.1)+"%")
+  $("header").style.setProperty("--draw",smooth(clamp(headingTime/1.35)))
+  for(const [span,delay,order] of words){
+    const clock=$("p").contains(span) ? elapsed : headingTime
+    const f=clamp((clock-delay)/.85)
+    const d=(1-f)**3
+    const body=$("p").contains(span)
+    const exit=!body && same ? 0 : smooth(clamp(1-(remaining-order*.45)/.72))
+    span.style.opacity=f*(1-exit)
+    const mode=body ? n%4 : n%5
+    span.style.clipPath=mode===1 && f<1 ? "inset(-30% "+(100-100*f)+"% -30% -20%)" : "none"
+    span.style.transform=[
+      "translateY("+d*.72+"em)",
+      "translateX("+(-d*.22)+"em)",
+      "scale("+(1+d*.42)+")",
+      "perspective(9em) rotateX("+(-78*d)+"deg)",
+      "translateX("+d*.85+"em) rotate("+d*6+"deg)"
+    ][mode]+" translateY("+(-exit*.48)+"em) scale("+(1-exit*.72)+")"
+  }
+}
+let firstPass=true, t=0, playing=true, music=false, last=performance.now(), current=-1, cue, words=[]
+function caption(next){
+  const continued=cue && next[1]===cues[cues.indexOf(next)-1]?.[1]
+  cue=next
+  $("main").classList.toggle("reverse",chapters.findIndex(c=>c.title===cue[1])%2===0)
+  $("article").classList.toggle("story",next!==cues[0])
+  words=[]
+  const lines=[$("header"),$("h1"),$("p")]
+  lines.forEach((line,i)=>{
+    line.innerHTML=i===0 && next!==cues[0] ? "" : cue[i+1]
+    const count=line.textContent.trim().split(/\s+/).length
+    let pos=0
+    const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT)
+    const nodes=[]
+    while(walker.nextNode()) nodes.push(walker.currentNode)
+    for(const node of nodes){
+      node.replaceWith(...node.data.split(/(\s+)/).map(word=>{
+        if(!word.trim()) return word
+        const span=document.createElement("span")
+        span.textContent=word
+        words.push([span,[0,.45,continued ? 0 : 1.15][i]+pos*.085,pos++/Math.max(1,count-1)])
+        return span
+      }))
+    }
+  })
+}
+function render(){
+  const index=frames.findLastIndex(frame=>frame.start<=t), age=t-frames[index].start
+  // Keep both moving images visible during the dissolve, including the loop.
+  if(index!==current){
+    current=index
+    $("#film").replaceChildren(shots.at(index-1),shots[index])
+  }
+  for(const [i,layer] of [...$("#film").children].entries()){
+    const length=frames.at(index+i-1).length
+    const progress=(age+(1-i)*length)/(length+1.8)
+    const zoom=(index+i)%2 ? progress : 1-progress
+    const pan=((index+i)%3-1)*(progress-.5)*4
+    layer.firstChild.style.transform=reduced.matches ? "none" : "translateX("+pan+"%) scale("+(.93+.06*zoom)+")"
+    if(index>0) firstPass=false
+    if(i) transition(layer,index,age)
+    else {
+      layer.style.opacity=1
+      layer.style.maskImage="none"
+      const group=layer.firstChild
+      group.style.translate=group.style.scale=group.style.filter="none"
+      for(const img of group.children){img.style.opacity=1;img.style.transform="none"}
+    }
+  }
+  const n=cues.findLastIndex(c=>c[0]<=t)
+  if(cue!==cues[n]) caption(cues[n])
+  const remaining=(cues[n+1]?.[0]??duration)-t
+  const same=cues[n+1]?.[1]===cue[1]
+  $("article").style.opacity=same ? 1 : clamp(remaining/.85)
+  $("p").style.opacity=same ? clamp(remaining/.65) : 1
+  const elapsed=t-cue[0]
+  lettering(n,reduced.matches ? 10 : elapsed,reduced.matches ? 10 : remaining,same)
+  $("#lights").hidden=reduced.matches
+  const bloom=["Lễ ăn hỏi","Lời chào","Một nhà","Lời tri ân"].includes(cue[1])
+  petals.forEach((petal,i)=>{
+    const phase=(i*.382+t*(.072+i%4*.013))%1
+    const angle=phase*2*Math.PI+i
+    petal.style.opacity=bloom ? .68*Math.sin(phase*Math.PI)*clamp(elapsed/1.5)*clamp(remaining/1.5) : 0
+    petal.style.transform="translate("+Math.sin(angle)*6+"vw,"+phase*115+"vh) rotate("+angle+"rad) rotateY("+angle*2+"rad) scale("+(i%3*.3+.55)+")"
+  })
+  sparks.forEach((dot,i)=>{
+    const phase=(i*.618+t*(.016+i%4*.006))%1
+    dot.style.transform="translate("+Math.sin(phase*6+i)*26+"px,"+(100-100*phase)+"vh)"
+    dot.style.opacity=.52*Math.sin(phase*Math.PI)
+  })
+  bar.value=t
+  $("time").textContent=stamp(t)
+}
+function frame(now){
+  if(playing){
+    t=(t+Math.max(0,now-last)/1000)%duration
+    render()
+  }
+  last=now
+  requestAnimationFrame(frame)
+}
+async function syncSound(){
+  if(music && playing){
+    try{await audio.play()}catch{music=false}
+  }else audio.pause()
+  $("#sound").textContent=music?"♫ Tắt nhạc":"♫ Bật nhạc"
+}
+function toggle(){
+  playing=!playing
+  $("#play").textContent=playing?"Ⅱ":"▶"
+  $("#play").ariaLabel=playing?"Tạm dừng":"Phát"
+  syncSound()
+  reveal()
+}
+function seek(seconds){
+  t=Math.max(0,Math.min(duration-.05,seconds))
+  if(audio.duration) audio.currentTime=t%audio.duration
+  render()
+}
+let timer
+function reveal(){
+  nav.classList.remove("hide")
+  clearTimeout(timer)
+  if(playing) timer=setTimeout(()=>nav.classList.add("hide"),3200)
+}
+$("#play").onclick=toggle
+$("#sound").onclick=()=>{music=!music;syncSound()}
+bar.oninput=()=>seek(+bar.value)
+$("#full").onclick=async()=>{
+  if(document.fullscreenElement) await document.exitFullscreen()
+  else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen()
+  else alert("Trình duyệt chưa hỗ trợ toàn màn hình.")
+}
+for(const event of ["pointerdown","pointermove","keydown"]) addEventListener(event,reveal)
+addEventListener("keydown",e=>{
+  if(e.target.matches("input") || (e.target.matches("button") && e.key===" ")) return
+  const actions={" ":toggle,ArrowRight:()=>seek(t+5),ArrowLeft:()=>seek(t-5),Home:()=>seek(0),End:()=>seek(cues.at(-1)[0]),f:()=>$("#full").click()}
+  const action=actions[e.key.toLowerCase()]
+  if(typeof action==="function"){e.preventDefault();action()}
+})
+render()
+reveal()
+requestAnimationFrame(frame)
+</script>
+</html>
+
+
+
+
+
+
